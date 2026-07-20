@@ -2,10 +2,10 @@
 
 A browser extension that detects and redacts personal information from text and images - entirely on your device. Nothing you type or upload ever leaves your browser.
 
+We're typing more personal details into AI chatbots than we realize. A quick "help me draft this email" might include a colleague's full name, a support ticket might have a customer's phone number, and a "check my tax form" prompt could carry an SSN. Most of this happens without thinking you're focused on the task, not on what you're leaking.
+ 
+Rampart Shield sits between you and the chatbot. Before your text or screenshot reaches any server, it detects and neutralizes personal information right in your browser replacing real names, numbers, and addresses with harmless placeholders that preserve the meaning of your request without exposing anyone's data.
 Built on top of [Rampart](https://huggingface.co/nationaldesignstudio/rampart), a 14.7 MB machine learning model designed to catch the kind of sensitive data people accidentally paste into chatbots, forms, and search bars.
-
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
-![Rampart Model: CC BY 4.0](https://img.shields.io/badge/model_license-CC_BY_4.0-green)
 
 ---
 
@@ -127,9 +127,3 @@ This project uses the **Rampart** model and runtime, created by [National Design
 - **Training data**: [ai4privacy/pii-masking-openpii-1.5m](https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1.5m) - CC BY 4.0
 
 OCR is powered by [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0). ML inference runs via [Transformers.js](https://github.com/huggingface/transformers.js) and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT).
-
-## License
-
-The code in this repository is released under the **MIT License**.
-
-The Rampart model and its training data are licensed under **CC BY 4.0** - you're free to use, share, and adapt them as long as you give appropriate credit (see above).
