@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rampart Shield</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#080e1a;--sf:#111a2e;--sf2:#182440;--sf3:#1f2f52;--ac:#00e4b8;--acd:#00e4b814;--acm:#00e4b833;--red:#ff5c6c;--tx:#e8edf5;--mt:#6b7a96;--bd:#1a2d4d;--r:10px}
+    body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+    #app{max-width:940px;margin:0 auto;padding:20px 20px 60px}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+    header h1{font-size:1.4rem;font-weight:700;letter-spacing:-.03em}
+    header h1 em{color:var(--ac);font-style:normal}
+    .chip{font-size:.65rem;padding:3px 10px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ac);color:var(--ac);background:var(--acd)}
+    .tagline{color:var(--mt);font-size:.82rem;width:100%;margin:4px 0 22px;line-height:1.5}
+    .tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:2px solid var(--bd)}
+    .tab{padding:10px 24px;font-size:.88rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--mt);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;font-family:inherit}
+    .tab:hover{color:var(--tx)}.tab.active{color:var(--ac);border-bottom-color:var(--ac)}
+    .tab-body{display:none}.tab-body.active{display:block}
+    .sts{font-size:.82rem;color:var(--mt);margin:12px 0;min-height:1.4em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .spin{width:14px;height:14px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp .6s linear infinite;flex-shrink:0}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    .btn{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:9px 18px;border-radius:7px;font-size:.82rem;cursor:pointer;transition:all .15s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+    .btn:hover{border-color:var(--ac);background:var(--acd)}.btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+    .bp{background:var(--ac)!important;color:#080e1a!important;font-weight:700;border-color:var(--ac)!important}.bp:hover{opacity:.85}
+    .bc{background:var(--sf3);border-color:var(--ac)}.bd{border-color:var(--red)!important;color:var(--red)!important}.bd:hover{background:var(--red)!important;color:#fff!important}
+    .br{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spacer{flex:1}
+    select.ctl{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:9px 12px;border-radius:7px;font-size:.82rem;font-family:inherit;cursor:pointer}
+    .ti{width:100%;min-height:140px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;color:var(--tx);font-family:inherit;font-size:.92rem;resize:vertical;line-height:1.6;outline:none}
+    .ti:focus{border-color:var(--ac)}.ti::placeholder{color:var(--mt)}
+    .ob{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;font-size:.9rem;line-height:1.7;min-height:80px;margin:12px 0;white-space:pre-wrap;word-break:break-word}
+    .ph{background:var(--acm);color:var(--ac);padding:1px 6px;border-radius:4px;font-family:'SF Mono',Consolas,monospace;font-size:.8rem;font-weight:600}
+    .oe{color:var(--mt);font-style:italic;font-size:.85rem}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ac);color:#080e1a;padding:10px 24px;border-radius:8px;font-weight:700;font-size:.85rem;z-index:99}
+    .pn{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin:14px 0}
+    .pn h3{font-size:.8rem;color:var(--ac);margin-bottom:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+    .pn h3 .ct{font-size:.72rem;background:var(--acd);border:1px solid var(--ac);color:var(--ac);padding:1px 8px;border-radius:12px}
+    .en{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;margin-bottom:3px;font-size:.82rem;background:var(--sf2)}
+    .en:hover{background:var(--acd)}
+    .en input[type=checkbox]{accent-color:var(--ac);width:15px;height:15px;cursor:pointer}
+    .et{font-size:.66rem;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap;background:var(--red);color:#fff}
+    .ev{flex:1;font-family:'SF Mono',Consolas,monospace;font-size:.78rem;color:var(--mt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ep{font-family:'SF Mono',Consolas,monospace;font-size:.76rem;color:var(--ac);white-space:nowrap}
+    .dz{border:2px dashed var(--bd);border-radius:var(--r);padding:50px 24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--sf)}
+    .dz:hover,.dz.ov{border-color:var(--ac);background:var(--acd)}
+    .dz p{color:var(--mt);font-size:.92rem}.dz .dh{font-size:.75rem;margin-top:6px;opacity:.6}
+    .cw{position:relative;background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin:14px 0}
+    .cw canvas{display:block;width:100%;height:auto;cursor:crosshair}
+    .sb{position:absolute;left:0;right:0;height:3px;background:var(--ac);box-shadow:0 0 18px var(--ac);opacity:0;pointer-events:none;z-index:2}
+    .sb.on{opacity:1;animation:sy 2.5s linear infinite}
+    @keyframes sy{0%{top:0}100%{top:100%}}
+    .ib{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}.ic{font-size:.74rem;color:var(--mt)}.ic b{color:var(--tx)}
+    #ws{display:none}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><em>◆</em> Rampart Shield</h1>
+    </header>
+    <p class="tagline">Powered by <strong>Rampart</strong> (14.7 MB ML model by National Design Studio) + extended heuristics. Everything runs locally in your browser.</p>
+    <div class="tabs">
+      <button class="tab active" data-t="text">✎ Text</button>
+      <button class="tab" data-t="image">⊞ Image</button>
+    </div>
+    <div class="tab-body active" id="tab-text">
+      <textarea class="ti" id="tin" placeholder="Paste text that might contain personal information...&#10;&#10;Example: Hi, my name is Alex Rivera. SSN 472-81-0094, email alex@gmail.com. I live at 742 Evergreen Terrace, Apt 3B. Call +1-555-867-5309. Passport AB1234567."></textarea>
+      <div class="br" style="margin-top:12px">
+        <button class="btn bp" id="tsh">◆ Shield Text</button>
+        <button class="btn bc" id="tcp" disabled>⎘ Copy Shielded Text</button>
+        <span class="spacer"></span>
+        <button class="btn bd" id="tcl">Clear</button>
+      </div>
+      <div class="sts" id="ts"></div>
+      <div class="ob" id="tout"><span class="oe">Shielded text appears here — PII replaced with [GIVEN_NAME_1] style placeholders</span></div>
+      <div class="pn" id="tep" style="display:none">
+        <h3>Detected entities <span class="ct" id="tec">0</span></h3>
+        <div id="tel"></div>
+      </div>
+    </div>
+    <div class="tab-body" id="tab-image">
+      <div class="dz" id="dz">
+        <div style="font-size:2.2rem;margin-bottom:10px">🛡️</div>
+        <p>Drop an image, paste from clipboard, or click to upload</p>
+        <p class="dh">PNG · JPG · WEBP — processed entirely on your device</p>
+        <input type="file" id="fi" accept="image/*" hidden>
+      </div>
+      <div id="ws">
+        <div class="br" style="margin-bottom:10px">
+          <button class="btn bp" id="isc">◆ Scan for PII</button>
+          <select class="ctl" id="ist"><option value="pixelate">▦ Pixelate</option><option value="blackout">■ Black box</option><option value="placeholder">⊡ Placeholders</option></select>
+          <button class="btn" id="ira" disabled>Redact all</button>
+          <button class="btn" id="iex" disabled>↓ Export</button>
+          <button class="btn bc" id="ict" disabled>⎘ Copy OCR Text</button>
+          <span class="spacer"></span>
+          <button class="btn bd" id="irs">✕ New</button>
+        </div>
+        <div class="ib" id="iif"></div>
+        <div class="cw"><canvas id="cv"></canvas><div class="sb" id="sbl"></div></div>
+        <div class="sts" id="is"></div>
+        <div class="pn" id="iep" style="display:none">
+          <h3>Detected PII <span class="ct" id="iec">0</span></h3>
+          <div id="iel"></div>
+        </div>
+        <div class="pn">
+          <h3>Manual redact</h3>
+          <p style="font-size:.8rem;color:var(--mt)">Click and drag on the image to manually mask any region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

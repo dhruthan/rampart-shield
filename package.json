@@ -1,0 +1,20 @@
+{
+  "name": "rampart-shield-ext",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:ext": "esbuild src/app.js --bundle --format=esm --platform=browser --target=esnext --outfile=extension/dist/app.js",
+    "setup": "bash setup.sh"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.4.0",
+    "@nationaldesignstudio/rampart": "latest",
+    "onnxruntime-web": "^1.21.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
